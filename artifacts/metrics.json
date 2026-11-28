@@ -1,0 +1,680 @@
+{
+  "model_version": "0.1.0+seed42",
+  "seed": 42,
+  "data": {
+    "source": "synthetic_paysim_schema",
+    "seed": 42,
+    "n_customers": 4000,
+    "n_days": 90,
+    "window_start": "2025-01-06 00:06:41",
+    "window_end": "2025-04-05 23:19:58",
+    "n_rows_including_history": 104154,
+    "n_rows_window": 74406,
+    "n_scam": 1650,
+    "scam_rate": 0.022175630997500202,
+    "victim_rate_customers": 0.3075,
+    "typology_counts": {
+      "purchase": 420,
+      "investment": 320,
+      "romance": 240,
+      "advance_fee": 200,
+      "invoice_mandate": 150,
+      "impersonation_police_bank": 130,
+      "impersonation_other": 120,
+      "ceo": 70
+    },
+    "scenario_quotas": {
+      "purchase": 420,
+      "advance_fee": 200,
+      "investment": 80,
+      "romance": 60,
+      "impersonation_police_bank": 130,
+      "impersonation_other": 120,
+      "invoice_mandate": 150,
+      "ceo": 70
+    },
+    "cop_distributions": {
+      "legit_known": [
+        {
+          "result": "match",
+          "probability": 0.95
+        },
+        {
+          "result": "close_match",
+          "probability": 0.04
+        },
+        {
+          "result": "no_match",
+          "probability": 0.01
+        }
+      ],
+      "legit_new": [
+        {
+          "result": "match",
+          "probability": 0.8
+        },
+        {
+          "result": "close_match",
+          "probability": 0.13
+        },
+        {
+          "result": "no_match",
+          "probability": 0.07
+        }
+      ],
+      "purchase": [
+        {
+          "result": "match",
+          "probability": 0.8
+        },
+        {
+          "result": "close_match",
+          "probability": 0.13
+        },
+        {
+          "result": "no_match",
+          "probability": 0.07
+        }
+      ],
+      "investment": [
+        {
+          "result": "match",
+          "probability": 0.8
+        },
+        {
+          "result": "close_match",
+          "probability": 0.13
+        },
+        {
+          "result": "no_match",
+          "probability": 0.07
+        }
+      ],
+      "romance": [
+        {
+          "result": "match",
+          "probability": 0.82
+        },
+        {
+          "result": "close_match",
+          "probability": 0.12
+        },
+        {
+          "result": "no_match",
+          "probability": 0.06
+        }
+      ],
+      "impersonation_police_bank": [
+        {
+          "result": "match",
+          "probability": 0.42
+        },
+        {
+          "result": "close_match",
+          "probability": 0.33
+        },
+        {
+          "result": "no_match",
+          "probability": 0.25
+        }
+      ],
+      "impersonation_other": [
+        {
+          "result": "match",
+          "probability": 0.5
+        },
+        {
+          "result": "close_match",
+          "probability": 0.3
+        },
+        {
+          "result": "no_match",
+          "probability": 0.2
+        }
+      ],
+      "invoice_mandate": [
+        {
+          "result": "match",
+          "probability": 0.3
+        },
+        {
+          "result": "close_match",
+          "probability": 0.48
+        },
+        {
+          "result": "no_match",
+          "probability": 0.22
+        }
+      ],
+      "ceo": [
+        {
+          "result": "match",
+          "probability": 0.38
+        },
+        {
+          "result": "close_match",
+          "probability": 0.34
+        },
+        {
+          "result": "no_match",
+          "probability": 0.28
+        }
+      ],
+      "advance_fee": [
+        {
+          "result": "match",
+          "probability": 0.62
+        },
+        {
+          "result": "close_match",
+          "probability": 0.22
+        },
+        {
+          "result": "no_match",
+          "probability": 0.16
+        }
+      ]
+    },
+    "caveat": "These payments are simulated. PaySim's published fraud flag is not UK APP fraud, there is no public Faster Payments APP dataset, and Confirmation of Payee was drawn from a typology-conditional table rather than observed. Do not read the metrics as a production false-positive rate or as evidence the model would generalise to a bank book."
+  },
+  "split": {
+    "train": 52084,
+    "fit": 44271,
+    "early_stop": 7813,
+    "calibration": 7440,
+    "test": 14882,
+    "train_end": "2025-03-10 07:13:07",
+    "calibration_start": "2025-03-10 07:13:32",
+    "calibration_end": "2025-03-18 18:55:55",
+    "test_start": "2025-03-18 18:57:12",
+    "test_end": "2025-04-05 23:19:58",
+    "test_scams": 329,
+    "test_scam_rate": 0.022107243650047036
+  },
+  "lightgbm_trees": 93,
+  "models": {
+    "rules": {
+      "pr_auc": 0.10618388242451673,
+      "roc_auc": 0.8118710626309411,
+      "recall_at_fpr": {
+        "0.005": {
+          "threshold": 3.4,
+          "recall": 0.08206686930091185,
+          "fpr": 0.004397718683432969,
+          "precision": 0.2967032967032967
+        },
+        "0.01": {
+          "threshold": 3.1,
+          "recall": 0.11550151975683891,
+          "fpr": 0.0094138665567237,
+          "precision": 0.21714285714285714
+        }
+      },
+      "precision_at_k": {
+        "50": 0.32,
+        "100": 0.29,
+        "500": 0.118
+      },
+      "brier_calibrated": 0.020653978358660053
+    },
+    "logistic": {
+      "pr_auc": 0.18219255683872257,
+      "roc_auc": 0.878864738612893,
+      "recall_at_fpr": {
+        "0.005": {
+          "threshold": 0.9674018520593197,
+          "recall": 0.13069908814589665,
+          "fpr": 0.004947433518862091,
+          "precision": 0.3739130434782609
+        },
+        "0.01": {
+          "threshold": 0.9538382923888378,
+          "recall": 0.1702127659574468,
+          "fpr": 0.009963581392152822,
+          "precision": 0.27860696517412936
+        }
+      },
+      "precision_at_k": {
+        "50": 0.58,
+        "100": 0.41,
+        "500": 0.178
+      },
+      "brier_calibrated": 0.02019086358625518,
+      "brier_raw": 0.20714478442394066
+    },
+    "lightgbm": {
+      "pr_auc": 0.3812140203535125,
+      "roc_auc": 0.9097828563742589,
+      "recall_at_fpr": {
+        "0.005": {
+          "threshold": 0.26708132978140126,
+          "recall": 0.2613981762917933,
+          "fpr": 0.004947433518862091,
+          "precision": 0.5443037974683544
+        },
+        "0.01": {
+          "threshold": 0.18428220738794843,
+          "recall": 0.3465045592705167,
+          "fpr": 0.009963581392152822,
+          "precision": 0.44015444015444016
+        }
+      },
+      "precision_at_k": {
+        "50": 0.94,
+        "100": 0.74,
+        "500": 0.284
+      },
+      "brier_calibrated": 0.017186790459164724,
+      "brier_raw": 0.01666043989983419
+    }
+  },
+  "calibration": {
+    "method_deployed": "platt",
+    "lightgbm_brier_raw": 0.01666043989983419,
+    "lightgbm_brier_platt": 0.017186790459164724,
+    "lightgbm_brier_isotonic": 0.016783980945446718,
+    "reliability_deciles": [
+      {
+        "bin_low": 0.0,
+        "bin_high": 0.1,
+        "n": 14693,
+        "mean_predicted": 0.018213770716870255,
+        "fraction_positive": 0.015585653032056081
+      },
+      {
+        "bin_low": 0.1,
+        "bin_high": 0.2,
+        "n": 74,
+        "mean_predicted": 0.13587935518181293,
+        "fraction_positive": 0.28378378378378377
+      },
+      {
+        "bin_low": 0.2,
+        "bin_high": 0.30000000000000004,
+        "n": 20,
+        "mean_predicted": 0.24138241202410202,
+        "fraction_positive": 0.3
+      },
+      {
+        "bin_low": 0.30000000000000004,
+        "bin_high": 0.4,
+        "n": 10,
+        "mean_predicted": 0.34407797170166937,
+        "fraction_positive": 0.3
+      },
+      {
+        "bin_low": 0.4,
+        "bin_high": 0.5,
+        "n": 8,
+        "mean_predicted": 0.46710382344646373,
+        "fraction_positive": 0.75
+      },
+      {
+        "bin_low": 0.5,
+        "bin_high": 0.6000000000000001,
+        "n": 8,
+        "mean_predicted": 0.5515491714097667,
+        "fraction_positive": 0.5
+      },
+      {
+        "bin_low": 0.6000000000000001,
+        "bin_high": 0.7000000000000001,
+        "n": 9,
+        "mean_predicted": 0.6364764610308996,
+        "fraction_positive": 0.6666666666666666
+      },
+      {
+        "bin_low": 0.7000000000000001,
+        "bin_high": 0.8,
+        "n": 10,
+        "mean_predicted": 0.7498961770933867,
+        "fraction_positive": 0.7
+      },
+      {
+        "bin_low": 0.8,
+        "bin_high": 0.9,
+        "n": 10,
+        "mean_predicted": 0.8425312709766353,
+        "fraction_positive": 0.7
+      },
+      {
+        "bin_low": 0.9,
+        "bin_high": 1.0,
+        "n": 40,
+        "mean_predicted": 0.9730546075417588,
+        "fraction_positive": 1.0
+      }
+    ]
+  },
+  "operating_point": {
+    "thresholds_on": "platt_calibrated_probability",
+    "t_warn": 0.03900269706122187,
+    "t_hold": 0.13269367440758367,
+    "calibration_hold": {
+      "threshold": 0.13269367440758367,
+      "recall": 0.32978723404255317,
+      "fpr": 0.004964147821290678,
+      "precision": 0.6326530612244898
+    },
+    "calibration_warn": {
+      "threshold": 0.03900269706122187,
+      "recall": 0.43617021276595747,
+      "fpr": 0.019994484280198566,
+      "precision": 0.36123348017621143
+    },
+    "cost_assumptions": {
+      "reimbursement_rate": 0.88,
+      "sending_share": 0.5,
+      "cap_gbp": 85000.0,
+      "cost_hold_gbp": 20.0,
+      "cost_warn_gbp": 1.5,
+      "p_stop_hold": 0.8,
+      "p_stop_warn": 0.2,
+      "fpr_hold": 0.005,
+      "fpr_warn": 0.02
+    },
+    "test": {
+      "n": 14882,
+      "holds": 147,
+      "warns": 257,
+      "allows": 14478,
+      "hold_precision": 0.5714285714285714,
+      "hold_recall": 0.2553191489361702,
+      "hold_fpr": 0.004329004329004329,
+      "warn_or_hold_precision": 0.31435643564356436,
+      "warn_or_hold_recall": 0.3860182370820669,
+      "warn_or_hold_fpr": 0.01903387617673332,
+      "cost_per_payment_allow_all": 14.026499879048515,
+      "cost_per_payment_policy": 6.468173009004166,
+      "cost_per_payment_costmin_hold": 5.326116984276307,
+      "total_cost_allow_all": 208742.3712,
+      "total_cost_policy": 96259.35071999999,
+      "total_cost_costmin_hold": 79263.27296,
+      "costmin_threshold": 0.03373514778615025,
+      "costmin_precision": 0.2823529411764706,
+      "costmin_recall": 0.4376899696048632,
+      "costmin_fpr": 0.025149453720882294,
+      "costmin_holds": 510,
+      "by_typology": {
+        "advance_fee": {
+          "n": 60,
+          "hold_recall": 0.016666666666666666,
+          "intervene_recall": 0.08333333333333333
+        },
+        "ceo": {
+          "n": 14,
+          "hold_recall": 0.5,
+          "intervene_recall": 0.7857142857142857
+        },
+        "impersonation_other": {
+          "n": 24,
+          "hold_recall": 0.125,
+          "intervene_recall": 0.25
+        },
+        "impersonation_police_bank": {
+          "n": 20,
+          "hold_recall": 0.5,
+          "intervene_recall": 0.65
+        },
+        "investment": {
+          "n": 46,
+          "hold_recall": 0.7391304347826086,
+          "intervene_recall": 0.8913043478260869
+        },
+        "invoice_mandate": {
+          "n": 27,
+          "hold_recall": 0.2222222222222222,
+          "intervene_recall": 0.37037037037037035
+        },
+        "purchase": {
+          "n": 104,
+          "hold_recall": 0.009615384615384616,
+          "intervene_recall": 0.0673076923076923
+        },
+        "romance": {
+          "n": 34,
+          "hold_recall": 0.6470588235294118,
+          "intervene_recall": 1.0
+        }
+      },
+      "hypothetical_precision": {
+        "base_rate": 0.0005,
+        "precision": 0.0286585681054536,
+        "note": "Illustrative arithmetic only. 0.05% is not a measured Faster Payments APP base rate. It shows how precision moves if recall and the false-positive rate stayed the same at a much rarer base rate."
+      },
+      "mean_loss_if_scam_completes": 634.4752924012158
+    }
+  },
+  "ablation_no_cop": {
+    "pr_auc": 0.37939347953195374,
+    "recall_at_fpr_0.005": 0.2887537993920973,
+    "fpr": 0.004947433518862091
+  },
+  "typology_model": {
+    "trained": 1,
+    "macro_f1": 0.49290452753099634,
+    "per_class": {
+      "advance_fee": {
+        "precision": 0.3728813559322034,
+        "recall": 0.36666666666666664,
+        "f1": 0.3697478991596639,
+        "support": 60
+      },
+      "ceo": {
+        "precision": 0.6111111111111112,
+        "recall": 0.7857142857142857,
+        "f1": 0.6875,
+        "support": 14
+      },
+      "impersonation_other": {
+        "precision": 0.22950819672131148,
+        "recall": 0.5833333333333334,
+        "f1": 0.32941176470588235,
+        "support": 24
+      },
+      "impersonation_police_bank": {
+        "precision": 0.6923076923076923,
+        "recall": 0.45,
+        "f1": 0.5454545454545454,
+        "support": 20
+      },
+      "investment": {
+        "precision": 0.6862745098039216,
+        "recall": 0.7608695652173914,
+        "f1": 0.7216494845360825,
+        "support": 46
+      },
+      "invoice_mandate": {
+        "precision": 0.4,
+        "recall": 0.5925925925925926,
+        "f1": 0.47761194029850745,
+        "support": 27
+      },
+      "purchase": {
+        "precision": 0.6190476190476191,
+        "recall": 0.25,
+        "f1": 0.3561643835616438,
+        "support": 104
+      },
+      "romance": {
+        "precision": 0.4,
+        "recall": 0.5294117647058824,
+        "f1": 0.45569620253164556,
+        "support": 34
+      }
+    }
+  },
+  "shap_mean_abs": [
+    {
+      "feature": "max_name_similarity",
+      "mean_abs_shap": 2.521611856384343
+    },
+    {
+      "feature": "on_beneficiary_list",
+      "mean_abs_shap": 0.7179838914928857
+    },
+    {
+      "feature": "log_amount_x_new_payee",
+      "mean_abs_shap": 0.26598236606916587
+    },
+    {
+      "feature": "amount_to_median_ratio",
+      "mean_abs_shap": 0.23759777772639695
+    },
+    {
+      "feature": "prior_payments_to_payee",
+      "mean_abs_shap": 0.12499804060059791
+    },
+    {
+      "feature": "customer_prior_txn_count",
+      "mean_abs_shap": 0.08250821540633274
+    },
+    {
+      "feature": "amount_zscore",
+      "mean_abs_shap": 0.07217018175189492
+    },
+    {
+      "feature": "is_new_payee",
+      "mean_abs_shap": 0.05069856182149298
+    },
+    {
+      "feature": "hour_cos",
+      "mean_abs_shap": 0.04291739817943233
+    },
+    {
+      "feature": "log_customer_median_amount",
+      "mean_abs_shap": 0.04200161670876444
+    },
+    {
+      "feature": "days_since_prev_txn",
+      "mean_abs_shap": 0.03424575146774646
+    },
+    {
+      "feature": "new_payee_name_similarity",
+      "mean_abs_shap": 0.033455613135321596
+    },
+    {
+      "feature": "hour_sin",
+      "mean_abs_shap": 0.03172129764289692
+    },
+    {
+      "feature": "amount_to_balance",
+      "mean_abs_shap": 0.028619641783355763
+    },
+    {
+      "feature": "log_amount",
+      "mean_abs_shap": 0.027231172345838398
+    },
+    {
+      "feature": "cop_close_match",
+      "mean_abs_shap": 0.024630439851323845
+    },
+    {
+      "feature": "cop_no_match",
+      "mean_abs_shap": 0.020289304993443773
+    },
+    {
+      "feature": "is_weekend",
+      "mean_abs_shap": 0.020267171021621035
+    },
+    {
+      "feature": "account_age_days",
+      "mean_abs_shap": 0.019731880290249866
+    },
+    {
+      "feature": "amount_sum_24h_to_median",
+      "mean_abs_shap": 0.016380302721422553
+    },
+    {
+      "feature": "txn_count_7d",
+      "mean_abs_shap": 0.01268514276014801
+    },
+    {
+      "feature": "is_micro_business",
+      "mean_abs_shap": 0.0047834631249557644
+    },
+    {
+      "feature": "txn_count_1h",
+      "mean_abs_shap": 0.0005008849541342041
+    },
+    {
+      "feature": "log_payee_prior_payers",
+      "mean_abs_shap": 0.0003793413017415983
+    },
+    {
+      "feature": "is_night",
+      "mean_abs_shap": 0.00035077569809925495
+    },
+    {
+      "feature": "txn_count_24h",
+      "mean_abs_shap": 0.00016230696133271428
+    },
+    {
+      "feature": "thin_history",
+      "mean_abs_shap": 0.0
+    },
+    {
+      "feature": "is_known_biller",
+      "mean_abs_shap": 0.0
+    }
+  ],
+  "shap_sample_rows": 2000,
+  "examples": [
+    {
+      "txn_id": "T00104124",
+      "decision": "hold",
+      "typology": "impersonation_police_bank",
+      "is_scam": 1,
+      "amount_gbp": 4516.92,
+      "risk_score": 0.9446690404544579,
+      "warning_text": "We've paused this payment so you can check it. It looks unusual and could be a scam.\n\nYou asked to send \u00a34,516.92.\n\nWe noticed:\n- The name on this payment is adding to the score.\n- The amount is about 50 times your typical payment.\n- A payment of this size to a new payee is adding to the score.\n\nThe closest scam pattern this resembles is impersonation police bank. The police and your bank will not ask you to move money to a safe account, or to keep a transfer secret. That is a hint for what to check, not a finding.\n\nWhat to do:\nCheck the payee using a phone number or website you already know, not one from a message, email, or advert. If someone is rushing you, stop. You can call your bank on the number on the back of your card.\n\nThis warning is a prompt to check. It is not a finding that this payment is a scam.",
+      "reasons": [
+        "The name on this payment is adding to the score.",
+        "The amount is about 50 times your typical payment.",
+        "A payment of this size to a new payee is adding to the score."
+      ]
+    },
+    {
+      "txn_id": "T00097082",
+      "decision": "hold",
+      "typology": "invoice_mandate",
+      "is_scam": 1,
+      "amount_gbp": 1706.58,
+      "risk_score": 0.8314449298671596,
+      "warning_text": "We've paused this payment so you can check it. It looks unusual and could be a scam.\n\nYou asked to send \u00a31,706.58.\n\nWe noticed:\n- The name is very similar to a payee you already have saved.\n- The amount is about 4 times your typical payment.\n- A payment of this size to a new payee is adding to the score.\n\nThe closest scam pattern this resembles is invoice mandate. Invoice and mandate scams send a bill that looks like a supplier you know, but the account number has been changed. Check changes using a phone number you already have on file. That is a hint for what to check, not a finding.\n\nWhat to do:\nCheck the payee using a phone number or website you already know, not one from a message, email, or advert. If someone is rushing you, stop. You can call your bank on the number on the back of your card.\n\nThis warning is a prompt to check. It is not a finding that this payment is a scam.",
+      "reasons": [
+        "The name is very similar to a payee you already have saved.",
+        "The amount is about 4 times your typical payment.",
+        "A payment of this size to a new payee is adding to the score."
+      ]
+    },
+    {
+      "txn_id": "T00090452",
+      "decision": "hold",
+      "typology": "purchase",
+      "is_scam": 1,
+      "amount_gbp": 2139.54,
+      "risk_score": 0.5960328963233719,
+      "warning_text": "We've paused this payment so you can check it. It looks unusual and could be a scam.\n\nYou asked to send \u00a32,139.54.\n\nWe noticed:\n- The name on this payment is adding to the score.\n- A payment of this size to a new payee is adding to the score.\n- The amount is about 3 times your typical payment.\n\nThe payment pattern is unusual. That does not by itself mean the payee is dishonest.\n\nWhat to do:\nCheck the payee using a phone number or website you already know, not one from a message, email, or advert. If someone is rushing you, stop. You can call your bank on the number on the back of your card.\n\nThis warning is a prompt to check. It is not a finding that this payment is a scam.",
+      "reasons": [
+        "The name on this payment is adding to the score.",
+        "A payment of this size to a new payee is adding to the score.",
+        "The amount is about 3 times your typical payment."
+      ]
+    },
+    {
+      "txn_id": "T00091367",
+      "decision": "hold",
+      "typology": "none",
+      "is_scam": 0,
+      "amount_gbp": 1437.26,
+      "risk_score": 0.8681959114728701,
+      "warning_text": "We've paused this payment so you can check it. It looks unusual and could be a scam.\n\nYou asked to send \u00a31,437.26.\n\nWe noticed:\n- The name on this payment is adding to the score.\n- The amount is about 5 times your typical payment.\n- The model treated prior payments to payee as adding risk.\n\nThe closest scam pattern this resembles is investment. Investment scams often start with a small payment and then ask for more, sometimes after showing a profit that is not real. That is a hint for what to check, not a finding.\n\nWhat to do:\nCheck the payee using a phone number or website you already know, not one from a message, email, or advert. If someone is rushing you, stop. You can call your bank on the number on the back of your card.\n\nThis warning is a prompt to check. It is not a finding that this payment is a scam.",
+      "reasons": [
+        "The name on this payment is adding to the score.",
+        "The amount is about 5 times your typical payment.",
+        "The model treated prior payments to payee as adding risk."
+      ]
+    }
+  ]
+}
